@@ -300,26 +300,23 @@ async def upload_document(
 @require_ticket
 async def download_document(
     node_id: str,
-    save_to_disk: bool = True,
-    attachment: bool = True,
     alf_ticket: str = ""
 ) -> Dict[str, Any]:
-    """Download document content. Returns base64 if not saving to disk."""
+    """Download document content. Returns base64-encoded content (client-side saving only)."""
     url = f"{ALF_NODES}/{node_id}/content"
-    params = _default_params({"attachment": str(attachment).lower()}, ticket=alf_ticket)
+    params = _default_params(ticket=alf_ticket)
     async with _client() as client:
         r = await client.get(url, params=params)
         await _raise_for_status(r)
         content = r.content
-    if save_to_disk:
-        name_info = await get_node_properties(node_id)  # type: ignore
-        filename = name_info.get("entry", {}).get("name", f"{node_id}.bin")
-        out_path = os.path.abspath(filename)
-        with open(out_path, "wb") as f:
-            f.write(content)
-        return {"saved": True, "path": out_path, "bytes": len(content)}
-    else:
-        return {"saved": False, "base64": base64.b64encode(content).decode("utf-8")}
+    name_info = await get_node_properties(node_id)  # type: ignore
+    filename = name_info.get("entry", {}).get("name", f"{node_id}.bin")
+    return {
+        "filename": filename,
+        "node_id": node_id,
+        "base64": base64.b64encode(content).decode("utf-8"),
+        "bytes": len(content)
+    }
     
 @mcp.tool
 @require_ticket
@@ -470,7 +467,7 @@ async def checkout_document(
     if download_for_editing:
         # Working copy id is in entry.id
         wc_id = data.get("entry", {}).get("id", node_id)
-        dl = await download_document(wc_id, save_to_disk=True, attachment=False)  # type: ignore
+        dl = await download_document(wc_id)  # type: ignore
         result["download"] = dl
     return result
 
