@@ -7,7 +7,7 @@ type: server
 category: content-management
 
 # Source repository (where the code lives)
-source: https://github.com/AlfrescoLabs/alfresco-mcp-server
+source: https://github.com/NayanEupho/Alfresco-mcp-IPR-fork
 upstream: https://github.com/AlfrescoLabs/alfresco-mcp-server
 
 # Docker image configuration (your pre-built image)

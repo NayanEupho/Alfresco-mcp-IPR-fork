@@ -63,7 +63,7 @@ def _default_params(extra: Optional[Dict[str, Any]] = None, ticket: Optional[str
 
 def _client() -> httpx.AsyncClient:
     # Timeout generous for large downloads/uploads
-    return httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=15.0), headers=_default_headers())
+    return httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=15.0), headers=_default_headers(), verify=False)
 
 async def _raise_for_status(resp: httpx.Response) -> None:
     try:
@@ -84,13 +84,19 @@ def _resolve_ticket(override: Optional[str]) -> Optional[str]:
     return tok or None
 
 def _missing_ticket_message() -> Dict[str, Any]:
+    host = ALFRESCO_HOST.rstrip("/")
     return {
         "ok": False,
         "error": "Missing authentication ticket",
         "message": (
             "This tool requires an Alfresco authentication ticket. "
             "Call set_ticket(ticket: str) once to set it for the session, "
-            "or pass it explicitly via the 'alf_ticket' parameter for this call."
+            "or pass it explicitly via the 'alf_ticket' parameter for this call.\n\n"
+            "To get a fresh ticket, run this curl command with your Alfresco credentials:\n\n"
+            f'curl -k -X POST "{host}/alfresco/api/-default-/public/authentication/versions/1/tickets" '
+            '-H "Content-Type: application/json" '
+            '-d \'{"userId":"YOUR_USERNAME","password":"YOUR_PASSWORD"}\'\n\n'
+            "Then call set_ticket with the returned ticket value."
         ),
         "required_action": {
             "tool": "set_ticket",
