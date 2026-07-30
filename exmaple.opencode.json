@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "mcp": {
+    "alfresco-mcp": {
+      "type": "remote",
+      "url": "http://<ALFRESCO_MCP_HOST>:<PORT>/mcp",
+      "enabled": true,
+
+      // Set to true if your MCP server uses OAuth 2.0
+      "oauth": false,
+
+      // Request timeout in milliseconds
+      "timeout": 30000
+
+      // Optional: Add authentication headers if required
+      /*
+      "headers": {
+        "Authorization": "Bearer <ACCESS_TOKEN>"
+      }
+      */
+
+      // Optional: API key authentication
+      /*
+      "headers": {
+        "X-API-Key": "<YOUR_API_KEY>"
+      }
+      */
+    }
+  }
+}
