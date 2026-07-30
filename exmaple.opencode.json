@@ -1,31 +1,109 @@
+# Please change accodingly this is my example config
+
 {
   "$schema": "https://opencode.ai/config.json",
-
+  "tools": {
+    "terminal": true,
+    "filesystem": true,
+    "code": true
+  },
+  "experimental": {
+    "toolAutoApprove": true
+  },
+  "provider": {
+    "ollama-remote-11438": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (HPC - A100 Port 11438)",
+      "options": {
+        "baseURL": "http://10.20.39.12:11438/v1"
+      },
+      "models": {
+        "qwen3.6:27b-q8_0": {
+          "name": "qwen3.6:27b-q8_0",
+          "options": {
+            "temperature": 0.2
+          }
+        },
+        "qwen3.6:35b-a3b-q8_0": {
+          "name": "qwen3.6:35b-a3b-q8_0",
+          "options": {
+            "temperature": 0.2
+          }
+        }
+      }
+    },
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "deepseek-v3.1:671b-cloud": {
+          "_launch": true,
+          "name": "deepseek-v3.1:671b-cloud"
+        },
+        "kimi-k2.5:cloud": {
+          "_launch": true,
+          "limit": {
+            "context": 262144,
+            "output": 262144
+          },
+          "name": "kimi-k2.5:cloud"
+        },
+        "qwen2.5:72b-instruct": {
+          "_launch": true,
+          "name": "qwen2.5:72b-instruct"
+        }
+      }
+    }
+  },
   "mcp": {
+    "devops-k8s": {
+      "type": "local",
+      "command": [
+        "C:\\Users\\Nayan\\Desktop\\agentic-docker\\.venv\\Scripts\\python.exe",
+        "-m",
+        "devops_agent.mcp.fast_k8s_server",
+        "--transport",
+        "stdio"
+      ],
+      "enabled": false
+    },
+    "ssh-server": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:\\Users\\Nayan\\Desktop\\SSH-MCP\\build\\index.js"
+      ],
+      "enabled": true
+    },
+    "obsidian MCP": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@bitbonsai/mcpvault@latest",
+        "C:\\Users\\Nayan\\Documents\\Doc store"
+      ],
+      "enabled": true
+    },
     "alfresco-mcp": {
       "type": "remote",
-      "url": "http://<ALFRESCO_MCP_HOST>:<PORT>/mcp",
+      "url": "http://10.20.20.90:8003/mcp",
       "enabled": true,
-
-      // Set to true if your MCP server uses OAuth 2.0
       "oauth": false,
-
-      // Request timeout in milliseconds
       "timeout": 30000
-
-      // Optional: Add authentication headers if required
-      /*
+    },
+    "network-k8s-mcp": {
+      "type": "remote",
+      "url": "http://10.20.20.90:3030/mcp",
+      "enabled": true,
+      "oauth": false,
+      "timeout": 30000,
       "headers": {
-        "Authorization": "Bearer <ACCESS_TOKEN>"
+        "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6InpsTEoxdFF4anNjcFZRbEpJVDZDZTZuYlBHY3Q0ZnpKVXNwMVlYNUZldTAifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6Im44bi1ib3QtdG9rZW4iLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoibjhuLWJvdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6Ijk0NDJmMGI3LWI3ODAtNGJhMi05ZDE0LWMxOTE4ZmQzZjNiOSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0Om44bi1ib3QifQ.kiSLWgbwVKcW4k290ts8t07mWfGaBl-Ery5UweBwK0_8mjQvK2okO0sd61M6Cp9qhgMXiEyk1hLUwALUwUzty9bXdLDbSlotsC2Xf8CewLi8S6D12MKex5IEMSKHzMYOA1hJh0WLXOPYFnloJXO2d-TIIAJtY2pXuCaYJZPcMFsqCTdBv5lLPD5MPDZGf9nHptJ1MiyP6yQy-gcKSE0WrFGwF7RscyY1Fze_tuqqNhXX0PzVPvUc8Fg-XgqtsUsyZUdbhtHvP0kRIps3-5FTkfkzAdl_Sv8HnGvBryHLAQjOa2DxiD7GbFvsxzE_4_eegRjsWf11X7CvSbUAtIRW0A"
       }
-      */
-
-      // Optional: API key authentication
-      /*
-      "headers": {
-        "X-API-Key": "<YOUR_API_KEY>"
-      }
-      */
     }
   }
 }
